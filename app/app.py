@@ -11,9 +11,6 @@ app = Flask(__name__)
 def index():
     return jsonify(service="demo-app", version=APP_VERSION)
 
-
 @app.get("/health")
 def health():
-    if APP_VERSION != "dev":
-        return jsonify(status="error"), 500
     return jsonify(status="ok")
